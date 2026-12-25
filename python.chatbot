@@ -1,0 +1,228 @@
+port random
+import datetime
+
+# Function 1: Welcome message
+def welcome():
+    print("\n====================================")
+    print("       WELCOME TO MY CHATBOT")
+    print("====================================")
+    print("Hello! I am your Python chatbot.")
+    print("You can ask me simple questions.")
+    print("Type 'help' to see my commands.")
+    print("Type 'bye' to exit.")
+    print("------------------------------------")
+
+
+# Function 2: Greeting messages
+def greeting(message):
+
+    if message == "hello":
+        return "Hi! Nice to meet you."
+
+    elif message == "hi":
+        return "Hello! How are you?"
+
+    elif message == "hey":
+        return "Hey! How can I help you?"
+
+    elif message == "good morning":
+        return "Good morning! Have a great day."
+
+    elif message == "good evening":
+        return "Good evening! Welcome."
+
+    return None
+
+
+# Function 3: Personal questions
+def personal(message):
+
+    if message == "what is your name":
+        return "My name is Python Chatbot."
+
+    elif message == "who created you":
+        return "I was created using Python programming."
+
+    elif message == "how are you":
+        return "I am fine, thank you!"
+
+    elif message == "are you human":
+        return "No, I am a computer chatbot."
+
+    elif message == "what can you do":
+        return "I can answer basic questions and chat with you."
+
+    elif message == "where are you from":
+        return "I live inside this Python program."
+
+    return None
+
+
+# Function 4: Education questions
+def education(message):
+
+    if message == "what is python":
+        return "Python is a high-level programming language."
+
+    elif message == "what is artificial intelligence":
+        return "Artificial Intelligence helps machines perform intelligent tasks."
+
+    elif message == "what is machine learning":
+        return "Machine Learning allows computers to learn from data."
+
+    elif message == "what is computer":
+        return "A computer is an electronic device that processes data."
+
+    elif message == "what is chatbot":
+        return "A chatbot is software that communicates with users."
+
+    elif message == "what is programming":
+        return "Programming means writing instructions for computers."
+
+    elif message == "what is algorithm":
+        return "An algorithm is a step-by-step process to solve a problem."
+
+    elif message == "what is data science":
+        return "Data Science is the study of collecting and analyzing data."
+
+    elif message == "what is html":
+        return "HTML is used to create web page structures."
+
+    elif message == "what is database":
+        return "A database stores organized information."
+
+    return None
+
+
+# Function 5: Entertainment
+def entertainment(message):
+
+    if message == "tell me a joke":
+        jokes = [
+            "Why did the computer go to the doctor? It had a virus!",
+            "Why was the math book sad? It had too many problems!",
+            "Why do programmers love Python? Because it is easy to learn!"
+        ]
+        return random.choice(jokes)
+
+    elif message == "tell me a story":
+        return "Once upon a time, a student learned Python and became a great programmer."
+
+    elif message == "motivate me":
+        return "Never give up! Every small step takes you closer to success."
+
+    elif message == "i am bored":
+        return "Try coding something interesting or reading a book!"
+
+    elif message == "thank you":
+        return "You're welcome! Happy to help."
+
+    elif message == "sorry":
+        return "No problem! It's okay."
+
+    return None
+
+
+# Function 6: Date and time
+def date_time(message):
+
+    current = datetime.datetime.now()
+
+    if message == "what is the time":
+        return current.strftime("Current time is %I:%M %p")
+
+    elif message == "what is today's date":
+        return current.strftime("Today's date is %d-%m-%Y")
+
+    elif message == "what day is today":
+        return current.strftime("Today is %A")
+
+    return None
+
+
+# Function 7: Help menu
+def help_menu():
+
+    print("\n========== CHATBOT COMMANDS ==========")
+    print("1. hello")
+    print("2. how are you")
+    print("3. what is your name")
+    print("4. who created you")
+    print("5. what is python")
+    print("6. what is artificial intelligence")
+    print("7. what is machine learning")
+    print("8. what is chatbot")
+    print("9. what is programming")
+    print("10. tell me a joke")
+    print("11. tell me a story")
+    print("12. motivate me")
+    print("13. what is the time")
+    print("14. what is today's date")
+    print("15. thank you")
+    print("16. bye")
+    print("=======================================")
+
+
+# Function 8: Main response system
+def chatbot_response(message):
+
+    message = message.lower().strip()
+
+    if message == "":
+        return "Please enter a message."
+
+    response = greeting(message)
+    if response is not None:
+        return response
+
+    response = personal(message)
+    if response is not None:
+        return response
+
+    response = education(message)
+    if response is not None:
+        return response
+
+    response = entertainment(message)
+    if response is not None:
+        return response
+
+    response = date_time(message)
+    if response is not None:
+        return response
+
+    if message == "help":
+        help_menu()
+        return "Please select a command from the list."
+
+    return "Sorry, I don't understand. Please type 'help'."
+
+
+# Function 9: Start chatbot
+def start_chatbot():
+
+    welcome()
+
+    while True:
+
+        user_message = input("\nYou: ")
+
+        if user_message.lower().strip() == "bye":
+            print("\nBot: Goodbye! Have a wonderful day!")
+            print("Chatbot session ended.")
+            break
+
+        answer = chatbot_response(user_message)
+
+        print("\nBot:", answer)
+
+
+# Main program execution
+if __name__ == "__main__":
+    start_chatbot()
+
+
+
+
+
+        
